@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="user-switcher">
+            <span id="userInfo" style="margin-right: 15px; font-weight: 500;"></span>
+            <button onclick="logout()" style="background-color: #ef4444; padding: 8px 16px;">Logout</button>
+        </div>
+        <nav class="sidebar">
+            <div class="logo">HRMS</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="loadPage('dashboard')">Dashboard</a></li>
+                <li id="navEmployees"><a href="#" onclick="loadPage('employees')">Employees</a></li>
+                <li><a href="#" onclick="loadPage('org-chart')">Org Structure</a></li>
+                <li id="navAttendance"><a href="#" onclick="loadPage('attendance')">Attendance</a></li>
+                <li><a href="#" onclick="loadPage('payroll')">Payroll</a></li>
+                <li><a href="#" onclick="loadPage('expenses')">Expenses</a></li>
+                <li><a href="#" onclick="loadPage('offboarding')">Offboarding</a></li>
+            </ul>
+        </nav>
+        <main class="main-content" id="main-content">
+            <h1>Welcome to HRMS</h1>
+            <p>Select a module from the sidebar to get started.</p>
+        </main>
+    </div>
+
+    <script src="js/app.js?v=20251125125000"></script>
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('userRole')) {
+            window.location.href = 'index.html';
+        }
+
+        // Display user info
+        const userName = sessionStorage.getItem('userName');
+        const userRole = sessionStorage.getItem('userRole');
+        document.getElementById('userInfo').textContent = `${userName} (${userRole.toUpperCase()})`;
+
+        // Hide restricted menu items for employee
+        if (userRole === 'employee') {
+            document.getElementById('navEmployees').style.display = 'none';
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
